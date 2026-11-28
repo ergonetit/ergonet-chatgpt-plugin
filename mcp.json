@@ -12,7 +12,7 @@
               "mode": "cimd"
             },
             "baseScopes": [
-              "hosting"
+              "complete_access"
             ]
           }
         }

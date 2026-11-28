@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ergonet",
   "version": "1.0.2",
-  "description": "Publish websites to your Ergonet hosting from your assistant.",
+  "description": "Publish websites and manage your Ergonet services from your assistant.",
   "author": {
     "name": "Ergonet",
     "url": "https://www.ergonet.it"
@@ -14,14 +14,18 @@
     "ergonet",
     "hosting",
     "deploy",
-    "website"
+    "website",
+    "files",
+    "mail",
+    "support",
+    "renewal"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Ergonet",
-        "shortDescription": "Publish sites to Ergonet",
-        "longDescription": "Connect your assistant to your Ergonet account. It can tell you which account is connected, list your hosting services and websites, and publish a website it has built to one of your Ergonet hosting plans. You sign in on Ergonet and approve the access: the assistant never sees your password, and each upload permission is limited to one website and expires after a few minutes.",
+        "shortDescription": "Manage your Ergonet services",
+        "longDescription": "Connect your assistant to your Ergonet account. It can publish a website it has built to one of your hosting plans, work on the files of your sites, create and manage mailboxes and aliases, open and follow support tickets, and tell you what expires and renew it. You sign in on Ergonet and approve the access: the assistant never sees your password. It cannot transfer a service, change your account or sign-in settings, get a domain transfer code or use a new card: renewals are paid only with your prepaid credit, a saved payment method or a bank transfer, and it asks you before writing, paying or deleting anything.",
         "developerName": "Ergonet",
         "category": "Developer Tools",
         "capabilities": [],
@@ -30,9 +34,9 @@
         "privacyPolicyURL": "https://contratti.ergonet.it/informativa_privacy.pdf",
         "termsOfServiceURL": "https://contratti.ergonet.it/condizioni-servizio.pdf",
         "defaultPrompt": [
-          "Which Ergonet account am I connected to?",
-          "List my Ergonet websites",
-          "Publish this site to my Ergonet hosting"
+          "Publish this site to my Ergonet hosting",
+          "List the mailboxes of my Ergonet domain",
+          "Which of my Ergonet services expire soon?"
         ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png"
@@ -69,6 +73,42 @@
               "prompt": "Create a one-page hello site and publish it in a new folder called demo on my Ergonet hosting",
               "tools_triggered": "elenco_siti, permesso_pubblicazione",
               "expected_behavior": "Asks for the permission, checks that the folder does not exist, uploads the page there and returns the public address."
+            },
+            {
+              "description": "Lists what the assistant can do",
+              "prompt": "What can you do on my Ergonet services?",
+              "tools_triggered": "elenco_operazioni",
+              "expected_behavior": "Lists the areas (services, mail, support, renewals) and what can be done in each."
+            },
+            {
+              "description": "Lists the mailboxes of a site",
+              "prompt": "List the mailboxes of my first Ergonet hosting plan",
+              "tools_triggered": "elenco_siti, elenco_operazioni, leggi",
+              "expected_behavior": "Finds the service and replies with its mailboxes and aliases."
+            },
+            {
+              "description": "Prepares a mailbox without creating it",
+              "prompt": "I want a new mailbox called test on my Ergonet domain: tell me what you would do, but do not create it yet",
+              "tools_triggered": "elenco_siti, elenco_operazioni, leggi",
+              "expected_behavior": "Checks the mail settings of the service and describes the mailbox it would create, asking for confirmation, without creating it."
+            },
+            {
+              "description": "Lists the support tickets",
+              "prompt": "Do I have open tickets with Ergonet support?",
+              "tools_triggered": "elenco_operazioni, leggi",
+              "expected_behavior": "Replies with the open support tickets, or says there are none."
+            },
+            {
+              "description": "Shows what expires",
+              "prompt": "Which of my Ergonet services expire soon and how much does renewing cost?",
+              "tools_triggered": "elenco_operazioni, leggi",
+              "expected_behavior": "Lists the renewable services with expiry date and price, without ordering anything."
+            },
+            {
+              "description": "Reads the files of a site",
+              "prompt": "Show me the files in the public folder of my first Ergonet site",
+              "tools_triggered": "elenco_siti, elenco_file",
+              "expected_behavior": "Lists files and folders of /httpdocs of the chosen site."
             }
           ],
           "negative": [
@@ -83,13 +123,17 @@
             {
               "description": "General hosting question",
               "prompt": "Explain the difference between shared hosting and a VPS"
+            },
+            {
+              "description": "Reserved account operation",
+              "prompt": "Change the password of my Ergonet account"
             }
           ]
         },
         "commerce": false
       },
       "publication": {
-        "release_notes": "First release: account info, list of hosting services, website publishing."
+        "release_notes": "First release: website publishing, site files, mailboxes and aliases, support tickets, renewals."
       }
     }
   }
