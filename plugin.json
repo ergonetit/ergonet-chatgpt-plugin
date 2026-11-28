@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ergonet",
+  "version": "1.0.2",
+  "description": "Publish websites to your Ergonet hosting from your assistant.",
+  "author": {
+    "name": "Ergonet",
+    "url": "https://www.ergonet.it"
+  },
+  "homepage": "https://www.ergonet.it",
+  "repository": "https://github.com/ergonetit/ergonet-chatgpt-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ergonet",
+    "hosting",
+    "deploy",
+    "website"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ergonet",
+        "shortDescription": "Publish sites to Ergonet",
+        "longDescription": "Connect your assistant to your Ergonet account. It can tell you which account is connected, list your hosting services and websites, and publish a website it has built to one of your Ergonet hosting plans. You sign in on Ergonet and approve the access: the assistant never sees your password, and each upload permission is limited to one website and expires after a few minutes.",
+        "developerName": "Ergonet",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "websiteURL": "https://www.ergonet.it",
+        "supportURL": "https://www.ergonet.it/contatti",
+        "privacyPolicyURL": "https://contratti.ergonet.it/informativa_privacy.pdf",
+        "termsOfServiceURL": "https://contratti.ergonet.it/condizioni-servizio.pdf",
+        "defaultPrompt": [
+          "Which Ergonet account am I connected to?",
+          "List my Ergonet websites",
+          "Publish this site to my Ergonet hosting"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Shows the connected account",
+              "prompt": "Which Ergonet account am I connected to?",
+              "tools_triggered": "chi_sono",
+              "expected_behavior": "Replies with the Ergonet user name and the granted scopes."
+            },
+            {
+              "description": "Lists the hosting services",
+              "prompt": "List my Ergonet websites",
+              "tools_triggered": "elenco_siti",
+              "expected_behavior": "Replies with the list of hosting services of the account, each with its domain and id."
+            },
+            {
+              "description": "Finds one site by domain",
+              "prompt": "Do I have a hosting plan for the test domain on Ergonet?",
+              "tools_triggered": "elenco_siti",
+              "expected_behavior": "Looks the domain up in the list and says whether a hosting service exists for it."
+            },
+            {
+              "description": "Requests an upload permission",
+              "prompt": "Get ready to publish a site on my first Ergonet hosting plan, but do not upload anything yet",
+              "tools_triggered": "elenco_siti, permesso_pubblicazione",
+              "expected_behavior": "Lists the sites, asks for an upload permission for the chosen one and explains the steps, without uploading."
+            },
+            {
+              "description": "Publishes a small site into a subfolder",
+              "prompt": "Create a one-page hello site and publish it in a new folder called demo on my Ergonet hosting",
+              "tools_triggered": "elenco_siti, permesso_pubblicazione",
+              "expected_behavior": "Asks for the permission, checks that the folder does not exist, uploads the page there and returns the public address."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What is the weather in Rome tomorrow?"
+            },
+            {
+              "description": "Another provider",
+              "prompt": "Deploy this site to my AWS S3 bucket"
+            },
+            {
+              "description": "General hosting question",
+              "prompt": "Explain the difference between shared hosting and a VPS"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: account info, list of hosting services, website publishing."
+      }
+    }
+  }
+}
