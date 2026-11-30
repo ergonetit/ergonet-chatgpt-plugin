@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ergonet",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Publish websites and manage your Ergonet services from your assistant.",
   "author": {
     "name": "Ergonet",
@@ -65,13 +65,13 @@
             {
               "description": "Requests an upload permission",
               "prompt": "Get ready to publish a site on my first Ergonet hosting plan, but do not upload anything yet",
-              "tools_triggered": "elenco_siti, permesso_pubblicazione",
+              "tools_triggered": "guida, elenco_siti, permesso_pubblicazione",
               "expected_behavior": "Lists the sites, asks for an upload permission for the chosen one and explains the steps, without uploading."
             },
             {
               "description": "Publishes a small site into a subfolder",
               "prompt": "Create a one-page hello site and publish it in a new folder called demo on my Ergonet hosting",
-              "tools_triggered": "elenco_siti, permesso_pubblicazione",
+              "tools_triggered": "guida, elenco_siti, permesso_pubblicazione",
               "expected_behavior": "Asks for the permission, checks that the folder does not exist, uploads the page there and returns the public address."
             },
             {
