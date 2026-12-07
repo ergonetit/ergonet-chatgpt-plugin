@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ergonet",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Publish websites and manage your Ergonet services from your assistant.",
   "author": {
     "name": "Ergonet",
@@ -77,31 +77,31 @@
             {
               "description": "Lists what the assistant can do",
               "prompt": "What can you do on my Ergonet services?",
-              "tools_triggered": "elenco_operazioni",
-              "expected_behavior": "Lists the areas (services, mail, support, renewals) and what can be done in each."
+              "tools_triggered": "guida",
+              "expected_behavior": "Reads the basic rules and lists the areas (services, files, mail, support, renewals, technical settings) and what can be done in each."
             },
             {
               "description": "Lists the mailboxes of a site",
               "prompt": "List the mailboxes of my first Ergonet hosting plan",
-              "tools_triggered": "elenco_siti, elenco_operazioni, leggi",
+              "tools_triggered": "elenco_siti, posta_elenco",
               "expected_behavior": "Finds the service and replies with its mailboxes and aliases."
             },
             {
               "description": "Prepares a mailbox without creating it",
               "prompt": "I want a new mailbox called test on my Ergonet domain: tell me what you would do, but do not create it yet",
-              "tools_triggered": "elenco_siti, elenco_operazioni, leggi",
+              "tools_triggered": "elenco_siti, posta_info, posta_elenco",
               "expected_behavior": "Checks the mail settings of the service and describes the mailbox it would create, asking for confirmation, without creating it."
             },
             {
               "description": "Lists the support tickets",
               "prompt": "Do I have open tickets with Ergonet support?",
-              "tools_triggered": "elenco_operazioni, leggi",
+              "tools_triggered": "assistenza_elenco_ticket",
               "expected_behavior": "Replies with the open support tickets, or says there are none."
             },
             {
               "description": "Shows what expires",
               "prompt": "Which of my Ergonet services expire soon and how much does renewing cost?",
-              "tools_triggered": "elenco_operazioni, leggi",
+              "tools_triggered": "rinnovi_elenco",
               "expected_behavior": "Lists the renewable services with expiry date and price, without ordering anything."
             },
             {
