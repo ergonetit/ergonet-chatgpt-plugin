@@ -13,6 +13,7 @@
             },
             "authorizationUrl": "https://go.ergonet.it/oauth/autorizza",
             "tokenUrl": "https://api.ergonet.it/api/v1/oauth/token",
+            "resource": "https://mcp.ergonet.it",
             "baseScopes": [
               "complete_access"
             ]
