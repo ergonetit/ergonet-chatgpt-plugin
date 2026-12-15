@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ergonet",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Publish websites and manage your Ergonet services from your assistant.",
   "author": {
     "name": "Ergonet",
@@ -28,7 +28,7 @@
       "interface": {
         "displayName": "Ergonet",
         "shortDescription": "Manage your Ergonet services",
-        "longDescription": "Connect your assistant to your Ergonet account. It can publish a website it has built to one of your hosting plans, work on the files of your sites, check and update WordPress, create and manage mailboxes and aliases, open and follow support tickets, check whether a domain is free, buy hosting plans, domains and PEC mailboxes, and tell you what expires and renew it. You sign in on Ergonet and approve the access: the assistant never sees your password. It cannot transfer a service, change your account or sign-in settings, get a domain transfer code or use a new card: orders are paid only with your prepaid credit, a saved payment method or a bank transfer, and it asks you before writing, paying or deleting anything.",
+        "longDescription": "Connect your assistant to your Ergonet account. It can publish a website it has built to one of your hosting plans, work on the files of your sites, manage WordPress (updates, plugins and themes, pages and posts, maintenance mode, change of address), create and manage mailboxes and aliases, open and follow support tickets, check whether a domain is free, buy hosting plans, domains and PEC mailboxes, and tell you what expires and renew it. You sign in on Ergonet and approve the access: the assistant never sees your password. It cannot transfer a service, change your account or sign-in settings, get a domain transfer code or use a new card: orders are paid only with your prepaid credit, a saved payment method or a bank transfer, and it asks you before writing, paying or deleting anything.",
         "developerName": "Ergonet",
         "category": "Developer Tools",
         "capabilities": [],
@@ -96,7 +96,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Domain availability check, buying hosting plans, domains and PEC with the user's confirmation, WordPress checks and updates through WP-CLI."
+        "release_notes": "WordPress management through WP-CLI: install, activate and delete plugins and themes from wordpress.org, maintenance mode, pages, posts, comments and media, permalinks and scheduled tasks, change of the site address, each with the user's confirmation. The VPS list now includes VPS and not only cloud hosting servers. Internal ids are no longer shown to the user."
       }
     }
   }
