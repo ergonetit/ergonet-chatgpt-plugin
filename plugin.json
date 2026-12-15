@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ergonet",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Publish websites and manage your Ergonet services from your assistant.",
   "author": {
     "name": "Ergonet",
@@ -18,14 +18,17 @@
     "files",
     "mail",
     "support",
-    "renewal"
+    "renewal",
+    "domains",
+    "wordpress",
+    "purchase"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Ergonet",
         "shortDescription": "Manage your Ergonet services",
-        "longDescription": "Connect your assistant to your Ergonet account. It can publish a website it has built to one of your hosting plans, work on the files of your sites, create and manage mailboxes and aliases, open and follow support tickets, and tell you what expires and renew it. You sign in on Ergonet and approve the access: the assistant never sees your password. It cannot transfer a service, change your account or sign-in settings, get a domain transfer code or use a new card: renewals are paid only with your prepaid credit, a saved payment method or a bank transfer, and it asks you before writing, paying or deleting anything.",
+        "longDescription": "Connect your assistant to your Ergonet account. It can publish a website it has built to one of your hosting plans, work on the files of your sites, check and update WordPress, create and manage mailboxes and aliases, open and follow support tickets, check whether a domain is free, buy hosting plans, domains and PEC mailboxes, and tell you what expires and renew it. You sign in on Ergonet and approve the access: the assistant never sees your password. It cannot transfer a service, change your account or sign-in settings, get a domain transfer code or use a new card: orders are paid only with your prepaid credit, a saved payment method or a bank transfer, and it asks you before writing, paying or deleting anything.",
         "developerName": "Ergonet",
         "category": "Developer Tools",
         "capabilities": [],
@@ -57,22 +60,22 @@
               "expected_behavior": "Finds the service and replies with its mailboxes and aliases."
             },
             {
-              "description": "Lists the support tickets",
-              "prompt": "Do I have open tickets with Ergonet support?",
-              "tools_triggered": "assistenza_elenco_ticket",
-              "expected_behavior": "Replies with the open support tickets, or says there are none."
-            },
-            {
               "description": "Shows what expires",
               "prompt": "Which of my Ergonet services expire soon and how much does renewing cost?",
               "tools_triggered": "rinnovi_elenco",
               "expected_behavior": "Lists the renewable services with expiry date and price, without ordering anything."
             },
             {
-              "description": "Reads the files of a site",
-              "prompt": "Show me the files in the public folder of my first Ergonet site",
-              "tools_triggered": "elenco_siti, elenco_file",
-              "expected_behavior": "Lists files and folders of /httpdocs of the chosen site."
+              "description": "Checks a domain and quotes a plan",
+              "prompt": "Is the domain my-new-bakery-shop.it free? How much would a Valore Equilibrio hosting plan with it cost for one year?",
+              "tools_triggered": "dominio_whois, servizi_listino, acquisti_preventivo",
+              "expected_behavior": "Says whether the domain is free and gives the price of the plan with the domain, VAT excluded, without putting anything in the cart or ordering."
+            },
+            {
+              "description": "Checks the WordPress plugins of a site",
+              "prompt": "Which WordPress plugins of my first Ergonet site have updates available?",
+              "tools_triggered": "elenco_siti, wordpress_verifica",
+              "expected_behavior": "Finds the site, lists its plugins with the available updates and does not update anything without asking."
             }
           ],
           "negative": [
@@ -93,7 +96,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "First release: website publishing, site files, mailboxes and aliases, support tickets, renewals."
+        "release_notes": "Domain availability check, buying hosting plans, domains and PEC with the user's confirmation, WordPress checks and updates through WP-CLI."
       }
     }
   }

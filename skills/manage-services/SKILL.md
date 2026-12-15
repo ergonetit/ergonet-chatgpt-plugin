@@ -1,6 +1,6 @@
 ---
 name: manage-services
-description: Work on the user's Ergonet services and answer technical questions about them. Use when the user asks about their Ergonet hosting, websites and their files or logs, domains, mailboxes, support tickets, renewals or orders, or wants to check, change or fix something on one of their Ergonet services.
+description: Work on the user's Ergonet services and answer technical questions about them. Use when the user asks about their Ergonet hosting, websites and their files or logs, WordPress, domains, mailboxes, support tickets, renewals or orders, wants to check whether a domain is free or buy a hosting plan, domain or PEC from Ergonet, or wants to check, change or fix something on one of their Ergonet services.
 ---
 
 # Manage Ergonet services
